@@ -18,6 +18,7 @@ return [
     'monitoring.email.to'           => null,
 
     'sentry.dsn'                    => null,
+    'sentry.loader.script'          => null,
     'sentry.enabled'                => true,
     'sentry.environment'            => $_ENV['SENTRY_ENVIRONMENT'] ?? null,
     'sentry.tags'                   => [],
