@@ -110,11 +110,17 @@ class Module extends \yii\base\Module
 
     public function getDebugTag()
     {
-        if (!Yii::$app->hasModule('debug')) {
+        try {
+            $debug = Yii::$app->getModule('debug');
+        } catch (InvalidConfigException $e) {
             return null;
         }
 
-        return Yii::$app->getModule('debug')->logTarget->tag;
+        if ($debug === null) {
+            return null;
+        }
+
+        return $debug->logTarget->tag;
     }
 
     public function prepareMessageData($message): array

@@ -11,7 +11,7 @@
 namespace hiqdev\yii2\monitoring\actions;
 
 use hiqdev\yii2\monitoring\models\FeedbackForm;
-use Yii;
+use hiqdev\yii2\monitoring\Module;
 
 class ErrorAction extends \yii\web\ErrorAction
 {
@@ -26,10 +26,8 @@ class ErrorAction extends \yii\web\ErrorAction
     {
         $model = new FeedbackForm();
 
-        if (!defined('HISITE_TEST') && Yii::$app->hasModule('debug')) {
-            /** @var \yii\debug\Module $debug */
-            $debug = Yii::$app->getModule('debug');
-            $model->session_tag = $debug->logTarget->tag;
+        if (!defined('HISITE_TEST')) {
+            $model->session_tag = Module::getInstance()->getDebugTag();
         }
 
         return $model;
